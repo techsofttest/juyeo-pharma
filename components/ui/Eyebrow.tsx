@@ -12,7 +12,7 @@ export function Eyebrow({
   className?: string;
 }) {
   const textColor =
-    variant === "dark" ? "text-brand-mist" : "text-brand-dark";
+    variant === "dark" ? "text-gray-200" : "text-gray-800";
   const iconColor = variant === "dark" ? "text-white" : "text-brand";
 
   return (

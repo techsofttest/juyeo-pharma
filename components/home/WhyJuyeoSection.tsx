@@ -1,45 +1,67 @@
+"use client";
+
+import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const reasons = [
   {
     title: "Industry knowledge",
-    text: "Understanding pharmaceutical markets and business requirements.",
+    description:
+      "Understanding pharmaceutical markets and business requirements.",
+    image: "/why-juyeo/industry-knowledge.jpg",
   },
   {
     title: "Product sourcing",
-    text: "Connecting businesses with suitable pharmaceutical manufacturers and suppliers.",
+    description:
+      "Connecting businesses with suitable pharmaceutical manufacturers and suppliers.",
+    image: "/why-juyeo/product-sourcing.jpg",
   },
   {
     title: "Global market reach",
-    text: "Exploring opportunities across domestic and international markets.",
+    description:
+      "Exploring opportunities across domestic and international markets.",
+    image: "/why-juyeo/global-reach.jpg",
   },
   {
     title: "Reliable network",
-    text: "Building connections with manufacturers, exporters, importers and distributors.",
+    description:
+      "Building connections with manufacturers, exporters, importers and distributors.",
+    image: "/why-juyeo/reliable-network.jpg",
   },
   {
     title: "Professional coordination",
-    text: "Supporting supplier communication, commercial discussions and export activities.",
+    description:
+      "Supporting supplier communication, commercial discussions and export activities.",
+    image: "/why-juyeo/coordination.jpg",
   },
   {
     title: "Competitive sourcing",
-    text: "Focusing on competitive product pricing and cost-effective sourcing solutions.",
+    description:
+      "Focusing on competitive product pricing and cost-effective sourcing solutions.",
+    image: "/why-juyeo/competitive-sourcing.jpg",
   },
 ];
 
 export function WhyJuyeoSection() {
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { loop: true, align: "start" },
+    [Autoplay({ delay: 4500, stopOnInteraction: false })]
+  );
+
   return (
     <section className="bg-neutral-50 py-24 sm:py-32">
       <div className="container-main">
-        <div className="grid items-end gap-10 lg:grid-cols-12">
+        <ScrollReveal className="grid items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading
               eyebrow="Why JUYEO"
               title={
                 <>
-                  Business relationships deserve
-                  <span className="text-brand"> a thoughtful approach.</span>
+                  Business relationships deserve a thoughtful approach.
                 </>
               }
             />
@@ -50,30 +72,57 @@ export function WhyJuyeoSection() {
               We focus on understanding the commercial, product and market
               requirements behind every potential business opportunity.
             </p>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => emblaApi?.scrollPrev()}
+                aria-label="Previous slide"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-800 transition-colors hover:bg-gray-900 hover:text-white"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => emblaApi?.scrollNext()}
+                aria-label="Next slide"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-800 transition-colors hover:bg-gray-900 hover:text-white"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        <div ref={emblaRef} className="mt-12 overflow-hidden">
+          <div className="-ml-5 flex">
+            {reasons.map((item) => (
+              <div
+                key={item.title}
+                className="flex-[0_0_100%] pl-5 sm:flex-[0_0_50%] lg:flex-[0_0_28.5714%]"
+              >
+                <a href="#contact" className="group block">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-neutral-200 rounded-lg">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <h3 className="mt-4 font-heading text-lg font-bold text-gray-900 underline-offset-4 group-hover:underline">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-gray-800 sm:text-base">
+                    {item.description}
+                  </p>
+                </a>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="mt-14 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-          {reasons.map((item, index) => (
-            <div key={item.title} className="py-7">
-              <div className="flex items-start justify-between">
-                <h3 className="font-heading text-xl font-bold text-ink">
-                  {item.title}
-                </h3>
-                <span className="font-heading text-sm font-bold text-brand">
-                  0{index + 1}
-                </span>
-              </div>
-              <p className="mt-3 text-lg leading-relaxed text-muted">
-                {item.text}
-              </p>
-            </div>
-          ))}
-
-        </div>
-
         <div className="mt-10 flex justify-center">
-          <Button href="#contact" variant="secondary" size="md">
+          <Button href="#contact" variant="secondary" size="lg">
             Know more
           </Button>
         </div>

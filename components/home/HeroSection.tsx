@@ -6,17 +6,17 @@ import { Button } from "@/components/ui/Button";
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative min-h-screen bg-brand-ink pt-28">
+    <section id="home" className="relative bg-brand-ink pt-28">
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=2400&q=90"
-          alt="Healthcare research and pharmaceutical science"
-          className="h-full w-full object-cover object-center"
+          src="/hero/hero-bg.jpg"
+          alt="JUYEO Lifesciences global pharmaceutical partnerships"
+          className="h-full w-full object-cover object-right"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/55 to-black/5" />
       </div>
 
-      <div className="container-main relative z-10 flex min-h-[calc(100vh-7rem)] flex-col justify-center pb-20 pt-16">
+      <div className="container-main relative z-10 flex min-h-[34rem] flex-col justify-center pb-16 pt-12 lg:min-h-[75vh]">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}

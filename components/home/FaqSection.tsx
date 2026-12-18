@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const faqs = [
@@ -30,13 +31,12 @@ export function FaqSection() {
     <section id="faq" className="bg-neutral-50 py-24 sm:py-32">
       <div className="container-main">
         <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <ScrollReveal className="lg:col-span-5">
             <SectionHeading
               eyebrow="Frequently asked questions"
               title={
                 <>
-                  Questions worth
-                  <span className="text-brand"> answering.</span>
+                  Questions worth answering.
                 </>
               }
               description="A little more information about our business, product portfolio and approach to partnerships."
@@ -47,9 +47,9 @@ export function FaqSection() {
                 Know more
               </Button>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-7">
+          <ScrollReveal delay={0.1} className="lg:col-span-7">
             {faqs.map((faq, index) => (
               <details
                 key={faq.question}
@@ -58,7 +58,7 @@ export function FaqSection() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
                   <span className="flex items-start gap-5">
-                    <span className="font-heading text-sm font-bold text-brand">
+                    <span className="font-heading text-sm font-bold text-gray-700">
                       0{index + 1}
                     </span>
                     <span className="font-heading text-lg font-bold leading-snug text-ink sm:text-xl">
@@ -66,7 +66,7 @@ export function FaqSection() {
                     </span>
                   </span>
 
-                  <span className="shrink-0 text-brand-dark transition-transform duration-200 group-open:rotate-45">
+                  <span className="shrink-0 text-gray-800 transition-transform duration-200 group-open:rotate-45">
                     <Plus size={20} />
                   </span>
                 </summary>
@@ -78,7 +78,7 @@ export function FaqSection() {
                 </div>
               </details>
             ))}
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
