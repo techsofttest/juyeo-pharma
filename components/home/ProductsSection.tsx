@@ -228,29 +228,14 @@ export function ProductsSection() {
                     {product.name}
                   </h4>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 pt-3">
-                    {(() => {
-                      const [amount, unit] = product.price.split(" / ");
-                      return (
-                        <span className="font-heading text-brand-ink">
-                          <span className="text-lg font-bold">{amount}</span>
-                          {unit && (
-                            <span className="ml-1 text-xs font-medium text-muted">
-                              / {unit}
-                            </span>
-                          )}
-                        </span>
-                      );
-                    })()}
-
+                  <div className="mt-4 pt-2">
                     <Button
                       href="#contact"
                       variant="primary"
                       size="sm"
-                      className="shrink-0"
+                      className="w-full"
                     >
-                      <ShoppingBag size={13} />
-                      Place Order
+                      Enquire Now
                     </Button>
                   </div>
                 </div>

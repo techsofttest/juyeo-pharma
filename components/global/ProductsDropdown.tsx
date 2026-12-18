@@ -18,35 +18,24 @@ export function ProductsDropdown({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.2 }}
-          className="mx-auto mt-2 hidden max-w-screen-2xl overflow-hidden rounded-2xl bg-white shadow-xl xl:block"
+          className="mx-auto mt-2 hidden max-w-screen-2xl overflow-hidden rounded-2xl bg-white p-6 shadow-xl xl:block"
         >
-          <div className="max-h-[72vh] overflow-y-auto p-7">
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {productGroups.map((group) => (
-              <div key={group.id}>
-                <a
-                  href="#products"
-                  onClick={onClose}
-                  className="font-heading text-sm font-bold text-brand-deep transition-colors hover:text-brand"
-                >
+              <a
+                key={group.id}
+                href="#products"
+                onClick={onClose}
+                className="group rounded-xl p-4 transition-colors hover:bg-neutral-50"
+              >
+                <p className="font-heading text-base font-bold text-gray-900 underline-offset-4 group-hover:text-brand group-hover:underline">
                   {group.title}
-                </a>
-                <ul className="mt-3 space-y-1.5">
-                  {group.products.map((product) => (
-                    <li key={product.name}>
-                      <a
-                        href="#products"
-                        onClick={onClose}
-                        className="inline-block text-xs leading-relaxed text-muted underline-offset-4 transition-colors hover:text-brand-deep hover:!underline"
-                      >
-                        {product.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              ))}
-            </div>
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  {group.description}
+                </p>
+              </a>
+            ))}
           </div>
         </motion.div>
       )}
