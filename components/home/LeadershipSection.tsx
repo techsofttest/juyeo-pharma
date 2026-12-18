@@ -10,19 +10,19 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const leadershipPhotos = [
   {
-    src: "/leadership/Together Business Photo.JPG",
+    src: "/leadership/together.jpg",
     alt: "JUYEO Lifesciences leadership team",
     name: "Shibu Baby Varughese & Sonali Shibu Varughese",
     role: "Company Directors",
   },
   {
-    src: "/leadership/Shibu.JPG",
+    src: "/leadership/Shibu.jpg",
     alt: "Shibu Baby Varughese - JUYEO Lifesciences",
     name: "Shibu Baby Varughese",
     role: "Director",
   },
   {
-    src: "/leadership/Sonali.JPG",
+    src: "/leadership/Sonali.jpg",
     alt: "Sonali Shibu Varughese - JUYEO Lifesciences",
     name: "Sonali Shibu Varughese",
     role: "Director",
